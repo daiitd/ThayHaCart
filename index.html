@@ -3,156 +3,345 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang cá nhân</title>
-  <!-- FontAwesome để lấy icon -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Lê Xuân Hà – Digital Business Card</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
   <style>
+    :root {
+      /* Chuyển sang tông sáng */
+      --bg-light: #f4f7f6;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --primary-gold: #c5a059; /* Chỉnh gold đậm hơn một chút để nổi trên nền trắng */
+      --light-gold: #dfba6b;
+      --text-main: #2d3436;
+      --text-muted: #636e72;
+      --border-color: rgba(197, 160, 89, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
       min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    /* Hiệu ứng nền sáng lung linh hơn */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(223, 186, 107, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 184, 148, 0.1) 0%, transparent 50%),
+        #ffffff;
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+    }
+
+    .profile-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 32px;
+      border: 1px solid var(--border-color);
+      /* Đổi đổ bóng sang màu nhạt hơn */
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .card-banner {
+      height: 125px;
+      /* Banner sáng màu sang trọng */
+      background: linear-gradient(145deg, #fdfbfb 0%, #ebedee 100%);
+      position: relative;
+    }
+
+    .banner-line {
+      position: absolute;
+      bottom: 0; left: 0; width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary-gold), var(--light-gold), var(--primary-gold), transparent);
+    }
+
+    .avatar-container {
+      position: relative;
       display: flex;
       justify-content: center;
-      align-items: center;
-      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
-      background-size: 400% 400%;
-      animation: gradientMove 12s ease infinite;
+      margin-top: -65px;
+      z-index: 3;
     }
 
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .avatar-frame {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--primary-gold), var(--light-gold), var(--primary-gold));
+      box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
     }
 
-    /* Card với viền gradient */
-    .container {
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 46px; font-weight: 800; color: var(--primary-gold);
+    }
+
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card-body { padding: 24px 28px; text-align: center; }
+
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 800;
+      margin-bottom: 6px;
+      color: #1a1a1a;
+    }
+
+    .profile-name span {
+      background: linear-gradient(135deg, var(--primary-gold), #8e6d2a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .profile-title {
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 4px;
+      color: var(--text-muted); margin-bottom: 24px;
+    }
+
+    .contact-chips { display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; }
+
+    .chip-item {
+      background: #f8f9fa;
+      border: 1px solid #eee;
+      padding: 8px 14px; border-radius: 50px;
+      font-size: 0.8rem; color: var(--text-main);
+      text-decoration: none; transition: 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .chip-item:hover {
+      background: #fff;
+      border-color: var(--primary-gold);
+      color: var(--primary-gold);
+      transform: translateY(-2px);
+    }
+
+    .divider-gold {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.4), transparent);
+      margin: 24px 0;
+    }
+
+    .section-headline {
+      font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 3px;
+      color: var(--text-muted); margin-bottom: 18px;
+    }
+
+    /* SOCIAL GRID */
+    .grid-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .link-card {
       position: relative;
+      background: #ffffff;
+      border: 1px solid #f0f0f0;
+      border-radius: 20px; padding: 16px 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text-main); text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .link-card:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        color: #fff !important; 
+    }
+
+    .link-card i { font-size: 1.45rem; }
+
+    .link-title { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+
+    /* Google Map Section - CHỈNH SÁNG NÉT */
+    .map-container {
+      width: 100%;
+      height: 200px; /* Tăng nhẹ chiều cao cho rõ */
       border-radius: 20px;
-      padding: 30px;
-      text-align: center;
-      max-width: 400px;
-      width: 90%;
-      backdrop-filter: blur(10px);
-      background: rgba(255,255,255,0.8);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
       overflow: hidden;
-      z-index: 1;
+      border: 2px solid #fff;
+      margin-top: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     }
 
-    .container::before {
-      content: "";
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
-      background-size: 400% 400%;
-      animation: gradientMove 12s ease infinite;
-      z-index: -1;
-      border-radius: 22px;
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      filter: none; /* LOẠI BỎ FILTER ĐỂ MAP SÁNG NÉT */
     }
 
-    .avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      transition: transform 0.3s;
+    /* Brand Colors (Hover) */
+    .fb-theme:hover { background: #1877f2; border-color: #1877f2; }
+    .tt-theme:hover { background: #000; border-color: #000; }
+    .zl-theme:hover { background: #0068ff; border-color: #0068ff; }
+    .ph-theme:hover { background: #10b981; border-color: #10b981; }
+    .em-theme:hover { background: #ea4335; border-color: #ea4335; }
+    .map-theme:hover { background: #f59e0b; border-color: #f59e0b; }
+
+    .card-footer {
+      margin-top: 28px; padding-top: 16px;
+      border-top: 1px solid #eee;
+      font-size: 0.65rem; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
 
-    .avatar:hover {
-      transform: scale(1.1);
+    .footer-dot { width: 4px; height: 4px; background: var(--primary-gold); border-radius: 50%; }
+
+    /* TÙY CHỈNH HOVER CHO CÁC NÚT MẠNG XÃ HỘI */
+    .link-card:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
     }
 
-    h2 {
-      margin: 15px 0 5px;
-      color: #333;
+    /* Khi hover, chỉ cho chữ (span) chuyển sang màu trắng */
+    .link-card:hover .link-title {
+        color: #fff;
     }
 
-    .social-links {
-      margin-top: 20px;
-    }
+    /* Thiết lập màu nền và giữ màu icon khi hover */
+    .fb-theme:hover { background: #1877f2; border-color: #1877f2; }
+    .fb-theme:hover i { color: #fff !important; } /* Riêng FB icon gốc xanh nên cho sang trắng cho đẹp */
 
-    .social-links a {
-      display: inline-block;
-      margin: 10px;
-      font-size: 26px;
-      color: #fff;
-      width: 55px;
-      height: 55px;
-      line-height: 55px;
-      border-radius: 50%;
-      text-align: center;
-      transition: transform 0.3s, background 0.3s;
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .tt-theme:hover { background: #000; border-color: #000; }
+    .tt-theme:hover i { color: #fff !important; }
 
-    .social-links a.facebook { background: #1877f2; }
-    .social-links a.instagram { background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #4f5bd5); }
-    .social-links a.tiktok { background: #000; }
-    .social-links a.zalo { background: #0068ff; }
-    .social-links a.phone { background: #28a745; }
-    .social-links a.gmail { background: #d93025; }
+    .zl-theme:hover { background: #0068ff; border-color: #0068ff; }
+    .zl-theme:hover i { color: #fff !important; }
 
-    .social-links a img {
-      width: 28px;
-      height: 28px;
-      vertical-align: middle;
-      margin-top: 13px;
-    }
+    .ph-theme:hover { background: #10b981; border-color: #10b981; }
+    .ph-theme:hover i { color: #fff !important; }
 
-    .social-links a:hover {
-      transform: scale(1.2);
-      opacity: 0.9;
-    }
+    .em-theme:hover { background: #ea4335; border-color: #ea4335; }
+    .em-theme:hover i { color: #fff !important; }
 
-    @media (max-width: 600px) {
-      .avatar {
-        width: 120px;
-        height: 120px;
-      }
+    .map-theme:hover { background: #f59e0b; border-color: #f59e0b; }
+    .map-theme:hover i { color: #fff !important; }
+
+    /* Đảm bảo icon và chữ có hiệu ứng chuyển màu mượt mà */
+    .link-card i, .link-card .link-title {
+        transition: color 0.3s ease;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <img src="anhquachinhsua.png" alt="Avatar" class="avatar">
-    <h2>Nguyễn Phương Đại</h2>
+  <div class="bg-glow"></div>
 
-    <div class="social-links">
-      <!-- Facebook có fallback -->
-      <a onclick="openFacebook()" class="facebook"><i class="fab fa-facebook-f"></i></a>
+  <div class="main-container">
+    <div class="profile-card animate__animated animate__fadeInUp">
       
-      <a href="https://www.instagram.com/nguy.enphuongdai/" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
-      <a href="https://www.tiktok.com/@daipro1245" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
-      <!-- Zalo -->
-      <a href="https://zalo.me/0776257464" target="_blank" class="zalo">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo">
-      </a>
-      <!-- Gọi điện -->
-      <a href="tel:0776257464" class="phone"><i class="fas fa-phone"></i></a>
-      <!-- Gmail -->
-      <a href="mailto:phuongnguyendai8@gmail.com" class="gmail"><i class="fas fa-envelope"></i></a>
+      <div class="card-banner">
+        <div class="banner-line"></div>
+      </div>
+
+      <div class="avatar-container">
+        <div class="avatar-frame">
+          <div class="avatar-inner">
+            <!-- Dán link ảnh của bạn vào src ở dưới -->
+            <img src="anhthayha.jpg" alt="Lê Xuân Hà">
+          </div>
+        </div>
+    </div>
+
+      <div class="card-body">
+        <h1 class="profile-name">Lê Xuân Hà</h1>
+        <p class="profile-title">Kết nối &bull; Chia sẻ &bull; Hợp tác</p>
+
+        <div class="contact-chips">
+          <a href="tel:0941822239" class="chip-item">
+            <i class="fa-solid fa-phone"></i> 0941 822 239
+          </a>
+        </div>
+
+        <div class="divider-gold"></div>
+        <p class="section-headline">Mạng xã hội & Liên hệ</p>
+
+        <div class="grid-links">
+          <a href="https://www.facebook.com/profile.php?id=61559816161796" target="_blank" class="link-card fb-theme">
+            <i class="fa-brands fa-facebook-f" style="color: #1877f2;"></i>
+            <span class="link-title">Facebook</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@thayha_daylai.79" target="_blank" class="link-card tt-theme">
+            <i class="fa-brands fa-tiktok" style="color: #000;"></i>
+            <span class="link-title">TikTok</span>
+          </a>
+
+          <a href="https://zalo.me/0941822239" target="_blank" class="link-card zl-theme">
+            <i class="fa-solid fa-comment-dots" style="color: #0068ff;"></i>
+            <span class="link-title">Zalo</span>
+          </a>
+
+          <a href="tel:0941822239" class="link-card ph-theme">
+            <i class="fa-solid fa-phone" style="color: #10b981;"></i>
+            <span class="link-title">Gọi</span>
+          </a>
+
+          <a href="mailto:lexuanha280473@gmail.com" class="link-card em-theme">
+            <i class="fa-solid fa-envelope" style="color: #ea4335;"></i>
+            <span class="link-title">Gmail</span>
+          </a>
+
+          <a href="https://maps.app.goo.gl/aHtg1ZmKbxhvWqTR6" target="_blank" class="link-card map-theme">
+            <i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i>
+            <span class="link-title">Địa chỉ</span>
+          </a>
+        </div>
+
+        <p class="section-headline" id="mapSection">Vị trí của tôi</p>
+        <div class="map-container">
+          <!-- Bản đồ hiện tại đã bỏ filter, hiển thị sáng và nét nhất -->
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.226450972643!2d106.8057238!3d10.870373599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d914b59bec0b%3A0x995734e091b0b54f!2zVGjhuqd5IEjDoCAtIFRydW5nIHTDom0gxJHDoG8gdOG6oW8gc8OhdCBo4bqhY2ggbMOhaSB4ZSBBbiBOaW5o!5e0!3m2!1svi!2s!4v1779099539702!5m2!1svi!2s" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="card-footer">
+          <div class="footer-dot"></div>
+          <span>DIGITAL CARD &bull; Lê Xuân Hà</span>
+          <div class="footer-dot"></div>
+        </div>
+
+      </div>
     </div>
   </div>
 
-  <script>
-    function openFacebook() {
-      // Dùng ID Facebook thật của bạn ở đây
-      window.location.href = "fb://profile/100071108987530";
-
-      // Sau 2 giây nếu app không mở, fallback về web
-      setTimeout(function() {
-        window.location.href = "https://www.facebook.com/nguyen.phuong.ai.266925";
-      }, 2000);
-    }
-  </script>
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </body>
 </html>
